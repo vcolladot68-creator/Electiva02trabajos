@@ -1,218 +1,260 @@
-\# Electiva02trabajos
+# Electiva02trabajos
 
+Repositorio de prácticas y proyectos de la asignatura **Introducción a DevOps** del Instituto Tecnológico de las Américas (ITLA).
 
+**Estudiante:** Vanessa Collado  
+**Matrícula:** 2023-1204
 
-Repositorio de prácticas y proyectos de la asignatura \*\*Introducción a DevOps\*\* del Instituto Tecnológico de las Américas (ITLA).
+---
 
+# Proyecto: Hola Mundo con Docker y CI/CD
 
+## 1. Descripción del proyecto
 
-\*\*Estudiante:\*\* Vanessa Collado  
+Aplicación web desarrollada con Python y Flask que muestra un mensaje de bienvenida personalizado.
 
-\*\*Matrícula:\*\* 2023-1204
+El proyecto tiene como objetivo aplicar los conocimientos adquiridos durante la asignatura, implementando un proceso de integración y despliegue continuo (CI/CD) mediante Git, GitHub, GitHub Actions, Docker, Docker Hub y Render.
 
+La aplicación se construye, prueba y publica automáticamente cuando se realizan cambios en las ramas configuradas del repositorio.
 
+## 2. Mensaje de la aplicación
 
-\---
+La aplicación muestra el siguiente mensaje:
 
+**¡Hola Mundo! 🇩🇴**
 
-
-\## Proyecto: Hola Mundo con Docker y CI/CD
-
-
-
-Aplicación web desarrollada con Python y Flask que muestra un mensaje de bienvenida. El proyecto implementa un flujo de integración y despliegue continuo (CI/CD) utilizando Docker, GitHub Actions, Docker Hub y Render.
-
-
-
-\### Mensaje de la aplicación
-
-
-
-\# ¡Hola Mundo! 🇩🇴
-
-
-
-\## Les manda un saludo Vanessa Collado desde RD
-
-
+**Les manda un saludo Vanessa Collado desde RD.**
 
 Mi primera aplicación web con Docker.
 
+## 3. Tecnologías utilizadas
 
+- Python 3.12.
+- Flask 3.1.3.
+- Unittest (pruebas unitarias).
+- Docker.
+- Docker Hub.
+- Git y GitHub.
+- GitHub Actions.
+- Docker Buildx.
+- Render.
 
-\### Tecnologías utilizadas
-
-
-
-\- Python 3.12
-
-\- Flask 3.1.3
-
-\- Docker
-
-\- Docker Hub
-
-\- Git y GitHub
-
-\- GitHub Actions
-
-\- Render
-
-
-
-\### Estructura del proyecto
-
-
+## 4. Estructura del proyecto
 
 ```text
-
 Electiva02trabajos/
-
+│
 ├── .github/
-
 │   └── workflows/
-
 │       ├── alerta.yml
-
 │       └── devops.yml
-
+│
 ├── HolaMundo-DevOps/
-
+│   ├── tests/
+│   │   └── test_app.py
 │   ├── app.py
-
 │   ├── Dockerfile
-
 │   └── requirements.txt
-
+│
 ├── Practica-6-Servidor-web-Nginx-con-Docker/
-
+│
 ├── hola.js
-
 ├── index.html
-
+├── .gitignore
 └── README.md
-
 ```
 
+## 5. Instalación y ejecución local
 
+### Requisitos previos
 
-\### Ejecutar la aplicación localmente
+- Python 3.12 o superior.
+- Docker Desktop.
+- Git.
 
+### Clonar el repositorio
 
-
-1\. Construir la imagen Docker:
-
-
-
-```powershell
-
-docker build -t hola-mundo-prueba .\\HolaMundo-DevOps
-
+```bash
+git clone https://github.com/vcolladot68-creator/Electiva02trabajos.git
 ```
 
+Entrar en la carpeta del proyecto:
 
+```bash
+cd Electiva02trabajos/HolaMundo-DevOps
+```
 
-2\. Ejecutar el contenedor:
+### Instalar las dependencias
 
+```bash
+python -m pip install -r requirements.txt
+```
 
+### Ejecutar la aplicación
 
-```powershell
+```bash
+python app.py
+```
 
+Abrir en el navegador:
+
+http://localhost:5000
+
+## 6. Pruebas unitarias
+
+Se implementaron pruebas unitarias utilizando el módulo `unittest` de Python.
+
+Las pruebas verifican el funcionamiento de la página principal y la presencia del contenido esperado.
+
+### Casos de prueba implementados
+
+| Caso | Descripción | Resultado |
+|---|---|---|
+| 1 | Verificar que la página principal responda con código HTTP 200. | Exitoso |
+| 2 | Comprobar que aparezca el mensaje ¡Hola Mundo! | Exitoso |
+| 3 | Comprobar que aparezca el nombre Vanessa Collado. | Exitoso |
+| 4 | Comprobar que aparezca el saludo desde RD. | Exitoso |
+
+### Ejecutar las pruebas
+
+Desde la carpeta `HolaMundo-DevOps`:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+**Resultado obtenido:**
+
+- Pruebas ejecutadas: 4.
+- Pruebas aprobadas: 4.
+- Pruebas fallidas: 0.
+- Estado: OK.
+
+Las cuatro pruebas fueron ejecutadas correctamente en el entorno local.
+
+## 7. Contenerización con Docker
+
+Se creó un archivo `Dockerfile` para construir una imagen de la aplicación utilizando Python 3.12.
+
+### Construir la imagen
+
+Desde la carpeta principal del repositorio:
+
+```bash
+docker build -t hola-mundo-prueba ./HolaMundo-DevOps
+```
+
+### Ejecutar el contenedor
+
+```bash
 docker run --rm -p 5001:5000 hola-mundo-prueba
-
 ```
 
-
-
-3\. Abrir en el navegador:
-
-
+Abrir en el navegador:
 
 http://localhost:5001
 
-
-
 Se utiliza el puerto local 5001 para evitar conflictos si el puerto 5000 ya está ocupado.
 
+## 8. Publicación en Docker Hub
 
+La imagen de Docker se publica automáticamente en Docker Hub mediante GitHub Actions.
 
-\### Imagen publicada en Docker Hub
+**Repositorio de la imagen:**
 
+[vcolladot68/hola-mundo-devopsvc20231204](https://hub.docker.com/r/vcolladot68/hola-mundo-devopsvc20231204)
 
+**Etiqueta publicada:** `latest`
 
-La imagen de Docker está disponible públicamente:
+Para descargar la imagen:
 
+```bash
+docker pull vcolladot68/hola-mundo-devopsvc20231204:latest
+```
 
+## 9. Integración y despliegue continuo (CI/CD)
 
-\[vcolladot68/hola-mundo-devopsvc20231204](https://hub.docker.com/r/vcolladot68/hola-mundo-devopsvc20231204)
+Se configuró el archivo:
 
+`.github/workflows/devops.yml`
 
+Este workflow automatiza el proceso de integración y despliegue continuo cada vez que se realiza un `push` a las ramas `main` y `feature/hola-mundo-github-actions`.
 
-\### Integración y despliegue continuo (CI/CD)
+También permite ejecutar el proceso manualmente mediante `workflow_dispatch`.
 
+### Etapas del pipeline
 
+1. Descargar el código del repositorio utilizando GitHub Actions.
+2. Configurar Python 3.12.
+3. Instalar las dependencias declaradas en `requirements.txt`.
+4. Ejecutar las cuatro pruebas unitarias.
+5. Iniciar sesión en Docker Hub mediante secretos de GitHub.
+6. Configurar Docker Buildx.
+7. Construir la imagen Docker.
+8. Publicar la imagen en Docker Hub.
+9. Solicitar el despliegue en Render cuando el workflow se ejecuta desde la rama `main`.
 
-El archivo `.github/workflows/devops.yml` automatiza las siguientes tareas:
+**Control de calidad:** si la instalación de dependencias o las pruebas unitarias fallan, el proceso se detiene y no continúa con la publicación de la imagen.
 
+### Secretos configurados en GitHub
 
+Para proteger las credenciales se utilizan los siguientes secretos:
 
-1\. Descargar el código del repositorio.
+- `DOCKERHUB_USERNAME`
+- `DOCKERHUB_TOKEN`
+- `RENDER_DEPLOY_HOOK_URL`
 
-2\. Iniciar sesión en Docker Hub utilizando secretos de GitHub.
+Los valores de estos secretos son privados y no deben publicarse en el repositorio.
 
-3\. Configurar Docker Buildx.
+### Resultado de GitHub Actions
 
-4\. Construir la imagen Docker.
+Se verificó la ejecución del workflow:
 
-5\. Publicar la imagen en Docker Hub.
+**DevOps - Build and Deploy #6**
 
-6\. Solicitar el despliegue en Render cuando se ejecuta desde la rama `main`.
+- Rama: `main`.
+- Commit: `8f1ae41`.
+- Estado: Completed successfully.
 
+[Consultar ejecución del pipeline en GitHub Actions](https://github.com/vcolladot68-creator/Electiva02trabajos/actions/runs/48808323811)
 
+## 10. Aplicación desplegada en producción
 
-Los secretos configurados en GitHub Actions son:
+La aplicación se encuentra publicada en Render y puede consultarse mediante el siguiente enlace:
 
+**URL de producción:**
 
+https://hola-mundo-vanessa.onrender.com
 
-\- `DOCKERHUB\_USERNAME`
+El despliegue se solicita automáticamente mediante el Deploy Hook configurado en GitHub Actions cuando se ejecuta el workflow desde la rama principal.
 
-\- `DOCKERHUB\_TOKEN`
+## 11. Enlaces del proyecto
 
-\- `RENDER\_DEPLOY\_HOOK\_URL`
+| Recurso | Enlace |
+|---|---|
+| Repositorio GitHub | https://github.com/vcolladot68-creator/Electiva02trabajos |
+| Aplicación en producción | https://hola-mundo-vanessa.onrender.com |
+| Imagen Docker Hub | https://hub.docker.com/r/vcolladot68/hola-mundo-devopsvc20231204 |
+| GitHub Actions | https://github.com/vcolladot68-creator/Electiva02trabajos/actions/workflows/devops.yml |
+| Pull Request #9 | https://github.com/vcolladot68-creator/Electiva02trabajos/pull/9 |
 
+## 12. Otras prácticas del repositorio
 
+Este repositorio también contiene ejercicios y proyectos desarrollados durante la asignatura, entre ellos:
 
-\*\*Nota:\*\* Los valores de estos secretos son privados y no deben publicarse en el repositorio.
+- Práctica 6: configuración de un servidor web Nginx utilizando Docker.
+- Ejercicios de Git y GitHub.
+- Ejercicios de desarrollo web.
 
+## 13. Conclusión
 
+Mediante esta práctica pude integrar diferentes herramientas y tecnologías fundamentales de DevOps para desarrollar y publicar una aplicación web.
 
-\### Aplicación desplegada en Render
+Se implementó una aplicación con Python y Flask, se creó su imagen utilizando Docker y se desarrollaron cuatro pruebas unitarias para verificar su funcionamiento.
 
+Además, se configuró GitHub Actions para automatizar la instalación de dependencias, la ejecución de las pruebas, la construcción y publicación de la imagen en Docker Hub y la solicitud de despliegue en Render.
 
+Esta experiencia me permitió comprender mejor la importancia de la automatización, la integración continua y el despliegue continuo dentro del ciclo de desarrollo de software.
 
-La aplicación está disponible públicamente en:
-
-
-
-https://hola-mundo-vanessa.onrender.com/
-
-
-
-\### Repositorio y evidencias
-
-
-
-\- \[Repositorio en GitHub](https://github.com/vcolladot68-creator/Electiva02trabajos)
-
-\- \[Pull Request #9](https://github.com/vcolladot68-creator/Electiva02trabajos/pull/9)
-
-\- \[GitHub Actions](https://github.com/vcolladot68-creator/Electiva02trabajos/actions/workflows/devops.yml)
-
-
-
-\### Conclusión
-
-
-
-Esta práctica permitió aplicar conceptos fundamentales de DevOps mediante la creación de una aplicación web, su contenerización con Docker, la automatización del proceso de construcción y publicación con GitHub Actions y su despliegue en Render.
-
+**Desarrollado por Vanessa Collado.**  
+Instituto Tecnológico de las Américas (ITLA).
